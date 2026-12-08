@@ -1,5 +1,7 @@
 package com.banking.customer.dto;
 
+import com.banking.customer.entity.CustomerStatus;
+
 public record CustomerResponseDto(
         Long id,
         String customerNumber,
@@ -8,6 +10,6 @@ public record CustomerResponseDto(
         String email,
         String mobileNumber,
         String address,
-        String status
+        CustomerStatus status
 ) {
 }

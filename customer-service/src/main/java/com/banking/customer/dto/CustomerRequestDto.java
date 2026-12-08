@@ -1,7 +1,9 @@
 package com.banking.customer.dto;
 
+import com.banking.customer.entity.CustomerStatus;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -26,8 +28,7 @@ public record CustomerRequestDto(
         @NotBlank
         String address,
 
-        @NotBlank
-        @Size(max = 30)
-        String status
+        @NotNull
+        CustomerStatus status
 ) {
 }
