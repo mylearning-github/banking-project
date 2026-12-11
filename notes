@@ -1,0 +1,4 @@
+git status--- check git status
+git add transaction-service/ -- add service
+git commit -m "Added transaction service" -- intial message to add service
+git push origin master -- to add main branch
