@@ -56,6 +56,11 @@ public class AccountExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, detail);
     }
 
+    @ExceptionHandler(AccountOperationRejectedException.class)
+    public ProblemDetail handleOperationRejected(AccountOperationRejectedException exception) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, exception.getMessage());
+    }
+
     @ExceptionHandler({
             IllegalArgumentException.class,
             ConstraintViolationException.class,

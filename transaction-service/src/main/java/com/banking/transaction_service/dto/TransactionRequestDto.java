@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
@@ -15,9 +16,9 @@ public record TransactionRequestDto(
         @Size(max = 100)
         String idempotencyKey,
 
-        @NotBlank
-        @Pattern(regexp = "^[0-9]{10}$", message = "Account number must be exactly 10 digits")
-        String accountNumber,
+        @NotNull
+        @Positive
+        Long accountId,
 
         @NotNull
         TransactionType transactionType,

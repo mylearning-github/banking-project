@@ -2,6 +2,7 @@ package com.banking.account.controller;
 
 import com.banking.account.dto.AccountRequestDto;
 import com.banking.account.dto.AccountResponseDto;
+import com.banking.account.dto.BalanceTransactionRequestDto;
 import com.banking.account.mapper.AccountMapper;
 import com.banking.account.service.AccountService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -83,7 +84,7 @@ public class AccountController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update an account", description = "Updates account details without changing its account number.")
+    @Operation(summary = "Update an account", description = "Updates account details without changing its account number or balance. Use balance-transactions to change the balance.")
     public AccountResponseDto update(
             @PathVariable @Positive Long id,
             @Valid @RequestBody AccountRequestDto request
@@ -91,6 +92,15 @@ public class AccountController {
         return accountMapper.toResponse(
                 accountService.update(id, accountMapper.toEntity(request))
         );
+    }
+
+    @PostMapping("/{id}/balance-transactions")
+    @Operation(summary = "Apply a balance transaction", description = "Applies an idempotent credit or debit to an active account.")
+    public AccountResponseDto applyBalanceTransaction(
+            @PathVariable @Positive Long id,
+            @Valid @RequestBody BalanceTransactionRequestDto request
+    ) {
+        return accountMapper.toResponse(accountService.applyBalanceTransaction(id, request));
     }
 
     @DeleteMapping("/{id}")
