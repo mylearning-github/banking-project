@@ -12,3 +12,4 @@ Account --- depend on customer
 Transaction -- depends on account
 Beneficiary -- depends on customer
 paymentservice --- depends on every service
+notificationservice --- depends on every service
