@@ -3,6 +3,8 @@ package com.banking.account.controller;
 import com.banking.account.dto.AccountRequestDto;
 import com.banking.account.dto.AccountResponseDto;
 import com.banking.account.dto.BalanceTransactionRequestDto;
+import com.banking.account.dto.AccountTransferRequestDto;
+import com.banking.account.dto.AccountTransferResponseDto;
 import com.banking.account.mapper.AccountMapper;
 import com.banking.account.service.AccountService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -101,6 +103,14 @@ public class AccountController {
             @Valid @RequestBody BalanceTransactionRequestDto request
     ) {
         return accountMapper.toResponse(accountService.applyBalanceTransaction(id, request));
+    }
+
+    @PostMapping("/transfers")
+    @Operation(summary = "Transfer between accounts", description = "Atomically validates and transfers funds between two accounts.")
+    public AccountTransferResponseDto transfer(
+            @Valid @RequestBody AccountTransferRequestDto request
+    ) {
+        return accountService.transfer(request);
     }
 
     @DeleteMapping("/{id}")
