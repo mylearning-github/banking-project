@@ -5,7 +5,7 @@ git push origin master -- to add main branch
 
 ----------------------------
 customer-service--8080
-Accouny-service--8081
+account-service--8081
 transaction-service--8082
 beneficiary-service--8083
 payment-service--8084
