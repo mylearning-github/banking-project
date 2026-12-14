@@ -16,11 +16,37 @@ spring:
               uri: http://localhost:8081/
               predicates:
                 - Path=/account-service/**
-#springdoc:
-#  swagger-ui:
-#    path: /swagger-ui.html
-#    operations-sorter: alpha
-#    urls:
-#      - name: Customer Service
-#        url: /customer-service/v3/api-docs
-#    urls-primary-name: Customer Service
+            - id: transaction-service
+              uri: http://localhost:8082/
+              predicates:
+                - Path=/transaction-service/**
+            - id: beneficiary-service
+              uri: http://localhost:8083/
+              predicates:
+                - Path=/beneficiary-service/**
+            - id: payment-service
+              uri: http://localhost:8084/
+              predicates:
+                - Path=/payment-service/**
+            - id: notification-service
+              uri: http://localhost:8085/
+              predicates:
+                - Path=/notification-service/**
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    urls:
+      - name: Customer Service
+        url: /customer-service/v3/api-docs
+      - name: Account Service
+        url: /account-service/v3/api-docs
+      - name: Transaction Service
+        url: /transaction-service/v3/api-docs
+      - name: Beneficiary Service
+        url: /beneficiary-service/v3/api-docs
+      - name: Payment Service
+        url: /payment-service/v3/api-docs
+      - name: Notification Service
+        url: /notification-service/v3/api-docs
+    urls-primary-name: Customer Service
