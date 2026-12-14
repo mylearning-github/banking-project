@@ -3,7 +3,14 @@ git add transaction-service/ -- add service
 git commit -m "Added transaction service" -- intial message to add service
 git push origin master -- to add main branch
 
-
+----------------------------
+customer-service--8080
+Accouny-service--8081
+transaction-service--8082
+beneficiary-service--8083
+payment-service--8084
+notification-service--8085
+gateway-service--8086
 
 -------------------------
 Bank application depecies
@@ -13,3 +20,47 @@ Transaction -- depends on account
 Beneficiary -- depends on customer
 paymentservice --- depends on every service
 notificationservice --- depends on every service
+
+--------------------------------------
+Microservices:-
+---------------
+Api gateway  or Edge Server
+---------------------------
+what:-
+	-> Basically it is the entry point of all client requests and routes them approviate microservices.
+	-> It supports centralised functinalites like authentication, logging, ratelimiting, security
+	-> Reduces client complexcity by hiding internal microservices urls and host
+why:-
+	->
+What happens without API Gateway?
+Suppose you have developed these five microservices:
+- Customer Service – Port 8080
+- Account Service – Port 8081
+- Transaction Service – Port 8082
+- Beneficiary Service – Port 8083
+- Payment Service – Port 8084
+Without API Gateway, the client directly communicates with each service.
+Problem 1: Multiple endpoints
+	Your frontend needs to know every microservice URL.If service ports or URLs change, the frontend configuration may also need changes.
+Problem 2: Security management
+	Suppose you want JWT authentication for all your APIs.Without Gateway, you may end up implementing similar authentication checks in every microservice.
+Problem 3: No centralized rate limiting
+	Suppose one client sends 10,000 requests in a short time.Without a centralized entry point, you need to manage rate limiting separately across services or use another infrastructure component.
+Problem 4: CORS management
+	When frontend and backend run on different domains, you need to manage Cross-Origin Resource Sharing (CORS).Without Gateway, CORS configuration may be repeated across services.
+Problem 5: Service changes affect clients
+	Suppose you move your Account Service from port 8081 to 9091.The frontend may need to know about this change.
+
+With gateway
+	The front user only hits api gateway and rest everything configurations will define here in future if we change any port or server no need to update to frontend people they will hit request to apigateway
+	Security -- we no need to define security on every service we just define in api gateway it validates the authentication if it is success it will allow to call respective microservice
+Defining configurations
+------------------------
+	We can define configurations in two places either in .yaml or java class. if it is straight configurations we can define in .yaml file if we need more control we can go with java based.
+Imp concepts
+-----------------
+    1. Route  -- A route tells the gateway where to forward a request to a downstream service.
+                It consists of a destination URI and a set of predicates and filters.
+    2. Predicate -- A predicate is a condition that must be met for a route to be selected.
+                    It can be based on request attributes such as path, method, headers, etc.
+    3.  Filter -- A filter is a function that can modify the request or response.

@@ -1,5 +1,7 @@
 server:
     port: 8080
+    servlet:
+        context-path: /customer-service
 spring:
     application:
         name: customer-service

@@ -1,5 +1,7 @@
 server:
   port: 8083
+  servlet:
+    context-path: /beneficiary-service
   error:
     include-stacktrace: never
     include-message: never
