@@ -64,3 +64,6 @@ Imp concepts
     2. Predicate -- A predicate is a condition that must be met for a route to be selected.
                     It can be based on request attributes such as path, method, headers, etc.
     3.  Filter -- A filter is a function that can modify the request or response.
+
+
+API management platforms like aws

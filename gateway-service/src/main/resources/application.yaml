@@ -32,21 +32,42 @@ spring:
               uri: http://localhost:8085/
               predicates:
                 - Path=/notification-service/**
+banking:
+  openapi:
+    services:
+      customer-service:
+        base-url: ${CUSTOMER_SERVICE_BASE_URL:http://localhost:8080}
+        context-path: /customer-service
+      account-service:
+        base-url: ${ACCOUNT_SERVICE_BASE_URL:http://localhost:8081}
+        context-path: /account-service
+      transaction-service:
+        base-url: ${TRANSACTION_SERVICE_BASE_URL:http://localhost:8082}
+        context-path: /transaction-service
+      beneficiary-service:
+        base-url: ${BENEFICIARY_SERVICE_BASE_URL:http://localhost:8083}
+        context-path: /beneficiary-service
+      payment-service:
+        base-url: ${PAYMENT_SERVICE_BASE_URL:http://localhost:8084}
+        context-path: /payment-service
+      notification-service:
+        base-url: ${NOTIFICATION_SERVICE_BASE_URL:http://localhost:8085}
+        context-path: /notification-service
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
     operations-sorter: alpha
     urls:
       - name: Customer Service
-        url: /customer-service/v3/api-docs
+        url: /openapi/customer-service
       - name: Account Service
-        url: /account-service/v3/api-docs
+        url: /openapi/account-service
       - name: Transaction Service
-        url: /transaction-service/v3/api-docs
+        url: /openapi/transaction-service
       - name: Beneficiary Service
-        url: /beneficiary-service/v3/api-docs
+        url: /openapi/beneficiary-service
       - name: Payment Service
-        url: /payment-service/v3/api-docs
+        url: /openapi/payment-service
       - name: Notification Service
-        url: /notification-service/v3/api-docs
+        url: /openapi/notification-service
     urls-primary-name: Customer Service
