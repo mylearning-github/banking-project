@@ -39,6 +39,9 @@ Suppose you have developed these five microservices:
 - Transaction Service – Port 8082
 - Beneficiary Service – Port 8083
 - Payment Service – Port 8084
+- Notification Service – Port 8085
+- api gateway service – Port 8086
+- eureka server – Port 8761
 Without API Gateway, the client directly communicates with each service.
 Problem 1: Multiple endpoints
 	Your frontend needs to know every microservice URL.If service ports or URLs change, the frontend configuration may also need changes.
@@ -56,7 +59,8 @@ With gateway
 	Security -- we no need to define security on every service we just define in api gateway it validates the authentication if it is success it will allow to call respective microservice
 Defining configurations
 ------------------------
-	We can define configurations in two places either in .yaml or java class. if it is straight configurations we can define in .yaml file if we need more control we can go with java based.
+	We can define configurations in two places either in .yaml or java class. if it is straight configurations we can define in .yaml file
+	 if we need more control we can go with java based.
 Imp concepts
 -----------------
     1. Route  -- A route tells the gateway where to forward a request to a downstream service.

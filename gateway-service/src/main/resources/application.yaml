@@ -9,15 +9,15 @@ spring:
         webmvc:
           routes:
             - id: customer-service
-              uri: http://localhost:8080/
+              uri: lb://CUSTOMER-SERVICE/
               predicates:
                 - Path=/customer-service/**
             - id: account-service
-              uri: http://localhost:8081/
+              uri: lb://ACCOUNT-SERVICE/
               predicates:
                 - Path=/account-service/**
             - id: transaction-service
-              uri: http://localhost:8082/
+              uri: lb://TRANSACTION-SERVICE/
               predicates:
                 - Path=/transaction-service/**
             - id: beneficiary-service
@@ -25,13 +25,19 @@ spring:
               predicates:
                 - Path=/beneficiary-service/**
             - id: payment-service
-              uri: http://localhost:8084/
+              uri: lb://PAYMENT-SERVICE/
               predicates:
                 - Path=/payment-service/**
             - id: notification-service
-              uri: http://localhost:8085/
+              uri: lb://NOTIFICATION-SERVICE/
               predicates:
                 - Path=/notification-service/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
 banking:
   openapi:
     services:
