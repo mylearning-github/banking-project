@@ -19,3 +19,9 @@ spring:
     show-sql: true
 customer-service:
   base-url: http://localhost:8080/api/customers
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

@@ -21,3 +21,9 @@ account-service:
   base-url: ${ACCOUNT_SERVICE_BASE_URL:http://localhost:8081}
 customer-service:
   base-url: ${CUSTOMER_SERVICE_BASE_URL:http://localhost:8080/api/customers}
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
